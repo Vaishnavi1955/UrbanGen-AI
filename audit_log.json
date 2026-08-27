@@ -254,5 +254,37 @@
       "score": 8.8
     },
     "metadata": {}
+  },
+  {
+    "audit_id": "URBAN-AUDIT-0C47EEDFC1",
+    "timestamp_utc": "2026-08-27T08:07:26.208000+00:00",
+    "event_type": "CANDIDATE_PLAN_GENERATION",
+    "user_parameters": {
+      "population": 1500000,
+      "budget_cr": 5000,
+      "green_target_pct": 30.0
+    },
+    "dataset_versions": {
+      "hls": "v002",
+      "worldcover": "v200"
+    },
+    "model_versions": {
+      "autoencoder": "v1.0",
+      "vae": "v1.0"
+    },
+    "random_seed": 42,
+    "constraints": {
+      "green_cover": "passed",
+      "budget": "unconstrained"
+    },
+    "mcda_weights": {
+      "green": 0.25,
+      "transit": 0.25
+    },
+    "evaluation_results": {
+      "best_plan": "Plan A",
+      "score": 8.8
+    },
+    "metadata": {}
   }
 ]

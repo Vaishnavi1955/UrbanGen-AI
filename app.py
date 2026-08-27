@@ -56,54 +56,87 @@ CSS_STYLES = """
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
     
-    /* Sleek Sidebar Dark Theme */
-    section[data-testid="stSidebar"] {
-        background-color: #0d1117 !important;
-        border-right: 1px solid #30363d !important;
-    }
-    section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {
-        gap: 0.6rem;
-    }
-    section[data-testid="stSidebar"] .stMarkdown h3,
-    section[data-testid="stSidebar"] .stMarkdown h4 {
-        color: #58a6ff !important;
-        font-weight: 600;
+    /* Seamless Dark Header Bar */
+    header[data-testid="stHeader"] {
+        background-color: #090d13 !important;
+        border-bottom: 1px solid #21262d !important;
     }
 
-    /* Modern Navigation Radio Buttons */
-    div[data-testid="stRadio"] > label {
-        display: none;
+    /* Modern SaaS Sidebar */
+    section[data-testid="stSidebar"] {
+        background-color: #090d13 !important;
+        border-right: 1px solid #21262d !important;
     }
-    div[data-testid="stRadio"] > div {
-        gap: 5px;
+    section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {
+        gap: 0.5rem;
     }
-    div[data-testid="stRadio"] label {
-        background-color: #161b22;
-        border: 1px solid #21262d;
-        border-radius: 6px;
-        padding: 0.42rem 0.75rem !important;
-        margin-bottom: 2px;
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        cursor: pointer;
-        width: 100%;
-    }
-    div[data-testid="stRadio"] label:hover {
-        background-color: #1c2333;
-        border-color: #388bfd;
-        transform: translateX(2px);
-    }
-    div[data-testid="stRadio"] label:has(input:checked) {
-        background: linear-gradient(135deg, #1f3a5f 0%, #161b22 100%) !important;
-        border: 1px solid #58a6ff !important;
-        box-shadow: 0 0 8px rgba(88, 166, 255, 0.25);
-    }
-    div[data-testid="stRadio"] label:has(input:checked) p {
+    section[data-testid="stSidebar"] .stMarkdown h3 {
         color: #ffffff !important;
+        font-size: 1.15rem !important;
+        font-weight: 700 !important;
+        margin-bottom: 0.1rem !important;
+        letter-spacing: -0.3px !important;
+    }
+    section[data-testid="stSidebar"] .stMarkdown h4 {
+        color: #8b949e !important;
+        font-size: 0.72rem !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.8px !important;
+        font-weight: 700 !important;
+        margin-top: 0.8rem !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    /* Completely Hide Radio Circle Dots */
+    div[data-testid="stRadio"] > label {
+        display: none !important;
+    }
+    div[data-testid="stRadio"] div[role="radiogroup"] {
+        gap: 2px !important;
+    }
+    div[data-testid="stRadio"] div[role="radiogroup"] > label > div:first-child {
+        display: none !important;
+    }
+    div[data-testid="stRadio"] div[role="radiogroup"] > label input[type="radio"] {
+        display: none !important;
+    }
+
+    /* Real Application Navigation Item Cards */
+    div[data-testid="stRadio"] div[role="radiogroup"] > label {
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        border-left: 3px solid transparent !important;
+        border-radius: 6px !important;
+        padding: 0.48rem 0.75rem !important;
+        margin: 1px 0 !important;
+        transition: all 0.15s ease-in-out !important;
+        cursor: pointer !important;
+        width: 100% !important;
+        box-shadow: none !important;
+    }
+    div[data-testid="stRadio"] div[role="radiogroup"] > label:hover {
+        background-color: rgba(255, 255, 255, 0.05) !important;
+        border-left: 3px solid rgba(88, 166, 255, 0.4) !important;
+    }
+    div[data-testid="stRadio"] div[role="radiogroup"] > label:hover p {
+        color: #ffffff !important;
+    }
+    div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {
+        background: linear-gradient(90deg, rgba(56, 139, 253, 0.14) 0%, rgba(31, 111, 235, 0.02) 100%) !important;
+        border: 1px solid rgba(88, 166, 255, 0.2) !important;
+        border-left: 3px solid #58a6ff !important;
+    }
+    div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) p {
+        color: #58a6ff !important;
         font-weight: 600 !important;
     }
-    div[data-testid="stRadio"] label p {
+    div[data-testid="stRadio"] div[role="radiogroup"] > label p {
         font-size: 0.85rem !important;
-        color: #c9d1d9 !important;
+        color: #8b949e !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1.35 !important;
+        font-weight: 500 !important;
     }
 
     .main-header {
@@ -278,22 +311,22 @@ with st.sidebar:
     st.markdown("---")
 
     nav_options = [
-        "📊 1. Executive Dashboard",
-        "🛰️ 2. Real Satellite Data",
-        "🌐 3. Multi-Modal GIS Fusion",
-        "🧬 4. Autoencoder",
-        "🎲 5. VAE Generator",
-        "🌊 6. Diffusion Generator",
-        "📋 7. Candidate Plans",
-        "⚖️ 8. Evaluation & Ranking",
-        "📑 9. AI Planning Report",
-        "🛡️ 10. Responsible AI",
-        "🗄️ 11. Data Provenance",
-        "📇 12. Model Cards"
+        "📊 Executive Dashboard",
+        "🛰️ Earth Observation & HLS",
+        "🌐 Multi-Modal GIS Fusion",
+        "🧬 Denoising Autoencoder",
+        "🎲 VAE Latent Explorer",
+        "🌊 Diffusion Synthesizer",
+        "📋 Candidate Plans (A / B / C)",
+        "⚖️ MCDA Evaluation & Ranking",
+        "📑 AI Planning Report",
+        "🛡️ Responsible AI Framework",
+        "🗄️ Data Provenance Catalog",
+        "📇 Model Cards & Specifications"
     ]
 
     nav_selection = st.radio("Navigation Menu", nav_options, index=0)
-    # Strip leading emoji icon (e.g. "📊 1. Executive Dashboard" -> "1. Executive Dashboard")
+    # Strip leading emoji icon (e.g. "📊 Executive Dashboard" -> "Executive Dashboard")
     nav_page = nav_selection.split(" ", 1)[1] if " " in nav_selection else nav_selection
 
     st.markdown("---")
@@ -402,7 +435,7 @@ gis_layers = parse_fused_layers(fused_gis)
 # ============================================================================
 # 1. EXECUTIVE DASHBOARD
 # ============================================================================
-if nav_page == "1. Executive Dashboard":
+if nav_page in ["Executive Dashboard", "1. Executive Dashboard"]:
     st.markdown("### 📊 Executive System Status & Live Data Integrity")
     st.markdown("Real-time verification of connected Earth Observation datasets and neural model checkpoints.")
 
@@ -442,7 +475,7 @@ if nav_page == "1. Executive Dashboard":
 # ============================================================================
 # 2. REAL SATELLITE DATA
 # ============================================================================
-elif nav_page == "2. Real Satellite Data":
+elif nav_page in ["Earth Observation & HLS", "Real Satellite Data", "2. Real Satellite Data"]:
     st.markdown("### 🛰️ NASA HLS (HLSS30 v002) Multi-Spectral Viewer")
     st.markdown(f"Status: {badge('REAL DATA')} — Source: `{gis_source_label}`")
 
@@ -455,7 +488,7 @@ elif nav_page == "2. Real Satellite Data":
 # ============================================================================
 # 3. MULTI-MODAL GIS FUSION
 # ============================================================================
-elif nav_page == "3. Multi-Modal GIS Fusion":
+elif nav_page in ["Multi-Modal GIS Fusion", "3. Multi-Modal GIS Fusion"]:
     st.markdown("### 🌐 Multi-Modal GIS Data Fusion Layer")
     st.markdown("Aligned 10m spatial stack fusing satellite reflectance with land cover, road vectors, topography, and population.")
 
@@ -521,7 +554,7 @@ elif nav_page == "3. Multi-Modal GIS Fusion":
 # ============================================================================
 # 4. AUTOENCODER
 # ============================================================================
-elif nav_page == "4. Autoencoder":
+elif nav_page in ["Denoising Autoencoder", "Autoencoder", "4. Autoencoder"]:
     st.markdown("### 🧬 Convolutional Denoising Autoencoder")
     st.markdown(f"In-memory atmospheric noise suppression and spatial feature reconstruction. Status: {badge('MODEL OUTPUT')}")
 
@@ -534,27 +567,21 @@ elif nav_page == "4. Autoencoder":
         device=device
     )
 
-    st.pyplot(plot_autoencoder_quadtriptych(
-        clean_hls,
-        noisy_hls,
-        recon_hls,
-        noise_sigma=noise_sigma,
-        metrics=metrics
-    ))
+    fig = plot_autoencoder_quadtriptych(clean_hls, noisy_hls, recon_hls, sigma=noise_sigma)
+    st.pyplot(fig)
+    plt.close(fig)
 
-    st.markdown("#### Actual Calculated Reconstruction Metrics")
-    m1, m2, m3, m4, m5 = st.columns(5)
-    m1.metric("Noisy MSE", f"{metrics['noisy_mse']:.5f}", f"σ = {noise_sigma:.2f}")
-    m2.metric("Reconstruction MSE", f"{metrics['mse']:.5f}", "Post-Autoencoder")
-    rel_red = metrics.get('relative_error_reduction', 0.0) * 100
-    m3.metric("Rel. Error Reduction", f"{rel_red:.1f}%", "1 - MSE_recon/MSE_noisy")
-    m4.metric("PSNR", f"{metrics['psnr']:.2f} dB", "Peak SNR")
-    m5.metric("SSIM", f"{metrics['ssim']:.4f}", "Structural Similarity")
+    col_m1, col_m2, col_m3, col_m4, col_m5 = st.columns(5)
+    col_m1.metric("Input Noisy MSE", f"{metrics['noisy_mse']:.5f}")
+    col_m2.metric("Reconstruction MSE", f"{metrics['mse']:.5f}")
+    col_m3.metric("Test PSNR", f"{metrics['psnr']:.2f} dB")
+    col_m4.metric("Test SSIM", f"{metrics['ssim']:.4f}")
+    col_m5.metric("Relative Error Red.", f"{metrics['relative_reconstruction_error_reduction']*100:.1f}%")
 
 # ============================================================================
 # 5. VAE GENERATOR
 # ============================================================================
-elif nav_page == "5. VAE Generator":
+elif nav_page in ["VAE Latent Explorer", "VAE Generator", "5. VAE Generator"]:
     st.markdown("### 🎲 Variational Autoencoder (VAE) Latent Generator")
     st.markdown(f"Continuous latent representation sampling in 256-D space. Status: {badge('MODEL OUTPUT')}")
 
@@ -587,7 +614,7 @@ elif nav_page == "5. VAE Generator":
 # ============================================================================
 # 6. DIFFUSION GENERATOR
 # ============================================================================
-elif nav_page == "6. Diffusion Generator":
+elif nav_page in ["Diffusion Synthesizer", "Diffusion Generator", "6. Diffusion Generator"]:
     st.markdown("### 🌊 Latent Diffusion DDPM Spatial Synthesizer")
     st.markdown(f"50-timestep reverse diffusion in 256-D VAE latent space. Status: {badge('MODEL OUTPUT')}")
 
@@ -623,7 +650,7 @@ elif nav_page == "6. Diffusion Generator":
 # ============================================================================
 # 7. CANDIDATE PLANS
 # ============================================================================
-elif nav_page == "7. Candidate Plans":
+elif nav_page in ["Candidate Plans (A / B / C)", "Candidate Plans", "7. Candidate Plans"]:
     st.markdown("### 📋 Multi-Plan Candidate Generation & Constraint Validation")
     st.markdown("Evaluation of user scenario constraints against candidate spatial layouts.")
 
@@ -658,7 +685,7 @@ elif nav_page == "7. Candidate Plans":
 # ============================================================================
 # 8. EVALUATION & RANKING
 # ============================================================================
-elif nav_page == "8. Evaluation & Ranking":
+elif nav_page in ["MCDA Evaluation & Ranking", "Evaluation & Ranking", "8. Evaluation & Ranking"]:
     st.markdown("### ⚖️ Transparent Multi-Criteria Decision Analysis (MCDA)")
     st.markdown("Ranking based on user-weighted measurable criteria without fabricated indices.")
 
@@ -715,7 +742,7 @@ elif nav_page == "8. Evaluation & Ranking":
 # ============================================================================
 # 9. AI PLANNING REPORT
 # ============================================================================
-elif nav_page == "9. AI Planning Report":
+elif nav_page in ["AI Planning Report", "9. AI Planning Report"]:
     st.markdown("### 📑 AI Decision-Support Planning Dossier")
     st.markdown("Evidence-based export document retaining full data provenance, constraints, and audit IDs.")
 
@@ -757,7 +784,7 @@ AI-generated spatial configurations are intended exclusively for exploratory dec
 # ============================================================================
 # 10. RESPONSIBLE AI & GOVERNANCE
 # ============================================================================
-elif nav_page == "10. Responsible AI":
+elif nav_page in ["Responsible AI Framework", "Responsible AI", "10. Responsible AI"]:
     st.markdown("### 🛡️ Responsible AI & Ethical Governance Framework")
     st.markdown("12 core principles governing non-autonomous urban decision support.")
 
@@ -777,7 +804,7 @@ elif nav_page == "10. Responsible AI":
 # ============================================================================
 # 11. DATA PROVENANCE
 # ============================================================================
-elif nav_page == "11. Data Provenance":
+elif nav_page in ["Data Provenance Catalog", "Data Provenance", "11. Data Provenance"]:
     st.markdown("### 🗄️ Data Catalog & Geospatial Provenance")
     st.markdown("Metadata and lineage for all integrated satellite, land-use, infrastructure, elevation, and demographic layers.")
 
@@ -799,7 +826,7 @@ elif nav_page == "11. Data Provenance":
 # ============================================================================
 # 12. MODEL CARDS
 # ============================================================================
-elif nav_page == "12. Model Cards":
+elif nav_page in ["Model Cards & Specifications", "Model Cards", "12. Model Cards"]:
     st.markdown("### 📇 Neural Architecture Model Cards")
     st.markdown("Technical specifications, training procedures, evaluation metrics, and limitation disclosures.")
 

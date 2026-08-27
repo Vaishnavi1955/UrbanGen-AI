@@ -154,6 +154,11 @@ def extract_rgb_bands(hls_array: np.ndarray) -> np.ndarray:
         raise ValueError(f"Unexpected number of channels: {c}")
 
     rgb = np.stack([r, g, b], axis=-1)
+    # Visual dynamic range enhancement (1-99% stretch)
+    r_min, r_max = float(np.percentile(rgb, 1)), float(np.percentile(rgb, 99))
+    if r_max - r_min > 1e-4:
+        rgb_disp = (rgb - r_min) / (r_max - r_min)
+        return np.clip(rgb_disp, 0.0, 1.0)
     return np.clip(rgb, 0.0, 1.0)
 
 def extract_single_band(hls_array: np.ndarray, band_name: str) -> np.ndarray:
