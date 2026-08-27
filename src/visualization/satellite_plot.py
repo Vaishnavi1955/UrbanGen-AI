@@ -89,7 +89,8 @@ def plot_autoencoder_quadtriptych(
     reconstructed: np.ndarray,
     noise_sigma: float = 0.05,
     metrics: Optional[Dict[str, float]] = None,
-    figsize: Tuple[int, int] = (14, 3.8)
+    figsize: Tuple[int, int] = (14, 3.8),
+    **kwargs
 ) -> plt.Figure:
     """
     Renders 4 panels:
@@ -98,6 +99,8 @@ def plot_autoencoder_quadtriptych(
     3. Reconstructed [MODEL OUTPUT]
     4. Difference Map (abs(orig - recon))
     """
+    if "sigma" in kwargs:
+        noise_sigma = kwargs["sigma"]
     orig_rgb = extract_rgb_bands(original)
     noisy_rgb = extract_rgb_bands(noisy)
     recon_rgb = extract_rgb_bands(reconstructed)

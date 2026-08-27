@@ -567,7 +567,7 @@ elif nav_page in ["Denoising Autoencoder", "Autoencoder", "4. Autoencoder"]:
         device=device
     )
 
-    fig = plot_autoencoder_quadtriptych(clean_hls, noisy_hls, recon_hls, sigma=noise_sigma)
+    fig = plot_autoencoder_quadtriptych(clean_hls, noisy_hls, recon_hls, noise_sigma=noise_sigma, metrics=metrics)
     st.pyplot(fig)
     plt.close(fig)
 
