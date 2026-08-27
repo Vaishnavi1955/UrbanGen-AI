@@ -1,0 +1,95 @@
+{
+  "project": "UrbanGen AI",
+  "version": "0.2.0-ethical-refactor",
+  "demonstration_city": {
+    "name": "Pune",
+    "state": "Maharashtra",
+    "country": "India",
+    "bounding_box": {
+      "west": 73.75,
+      "south": 18.42,
+      "east": 73.95,
+      "north": 18.62
+    },
+    "utm_zone": "EPSG:32643 (UTM Zone 43N)",
+    "geographic_crs": "EPSG:4326 (WGS84)"
+  },
+  "datasets": {
+    "hls_s30": {
+      "name": "NASA Harmonized Landsat Sentinel-2 (HLS) HLSS30 v002",
+      "source": "NASA Earthdata / Microsoft Planetary Computer STAC",
+      "collection_id": "hls2-s30",
+      "spatial_resolution": "30 meters Ground Sample Distance (GSD)",
+      "crs": "UTM (WGS84)",
+      "spectral_bands": {
+        "B02": "Blue (0.490 µm)",
+        "B03": "Green (0.560 µm)",
+        "B04": "Red (0.665 µm)",
+        "B08": "Near Infrared - NIR (0.842 µm)"
+      },
+      "rgb_visualization_mapping": "Red=B04, Green=B03, Blue=B02",
+      "scale_factor": 0.0001,
+      "preprocessing": "Atmospheric correction (LaSRC), Nadir BRDF normalization, percentile reflectance scaling to [0.0, 1.0]",
+      "license": "Open Data Policy — NASA Earth Science Data Systems",
+      "local_directory": "pune_datasets/"
+    },
+    "worldcover": {
+      "name": "ESA WorldCover 10m v200 (2021)",
+      "source": "European Space Agency / Microsoft Planetary Computer STAC",
+      "collection_id": "esa-worldcover",
+      "spatial_resolution": "10 meters",
+      "crs": "EPSG:4326 (WGS84)",
+      "classes": {
+        "10": "Tree cover",
+        "20": "Shrubland",
+        "30": "Grassland",
+        "40": "Cropland",
+        "50": "Built-up",
+        "60": "Bare / sparse vegetation",
+        "70": "Snow / ice",
+        "80": "Permanent water bodies",
+        "90": "Herbaceous wetland",
+        "95": "Mangroves",
+        "100": "Moss / lichen"
+      },
+      "preprocessing": "Spatial clipping to Pune AOI, reprojection and one-hot encoding onto common reference grid",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "local_directory": "pune_datasets/"
+    },
+    "openstreetmap": {
+      "name": "OpenStreetMap (OSM) Infrastructure & Spatial Features",
+      "source": "OpenStreetMap contributors via OSMnx & Overpass API",
+      "spatial_resolution": "Vector (Points, Lines, Polygons)",
+      "crs": "EPSG:4326 (WGS84)",
+      "layers": {
+        "pune_roads.gpkg": "Full road graph & highway network hierarchy",
+        "pune_buildings.gpkg": "Building footprints & structural density",
+        "pune_pois.gpkg": "Civic amenities (hospitals, schools), parks, railways"
+      },
+      "preprocessing": "OSM query within Pune bbox, vector rasterization onto 10m reference grid",
+      "license": "Open Database License (ODbL) 1.0",
+      "local_directory": "pune_datasets/"
+    },
+    "copernicus_dem": {
+      "name": "Copernicus Digital Elevation Model (GLO-30)",
+      "source": "European Space Agency / Microsoft Planetary Computer STAC",
+      "collection_id": "cop-dem-glo-30",
+      "spatial_resolution": "30 meters",
+      "crs": "EPSG:4326 (WGS84)",
+      "derived_layers": ["Elevation (meters AMSL)", "Topographic Slope (degrees)"],
+      "preprocessing": "Void-filling, reprojection, and normalization to [0.0, 1.0]",
+      "license": "Open data under Copernicus access terms",
+      "local_directory": "pune_datasets/"
+    },
+    "worldpop": {
+      "name": "WorldPop Gridded Population Density (India 2020 Constrained)",
+      "source": "WorldPop Project / University of Southampton",
+      "spatial_resolution": "100 meters (Constrained building settlement allocation)",
+      "crs": "EPSG:4326 (WGS84)",
+      "units": "Estimated human population per grid cell",
+      "preprocessing": "Geospatial mask clipping to Pune AOI, log1p transformation, resampling to 10m grid",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "local_directory": "pune_datasets/"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+cities:
+  Pune:
+    name: "Pune"
+    state: "Maharashtra"
+    country: "India"
+    center: [18.5204, 73.8567]
+    utm_zone: "43N"
+    hls_tile: "T43QDA"
+    description: "Major IT & industrial hub in Western Ghats foothills."
+  Mumbai:
+    name: "Mumbai"
+    state: "Maharashtra"
+    country: "India"
+    center: [19.0760, 72.8777]
+    utm_zone: "43N"
+    hls_tile: "T43KBB"
+    description: "Coastal megacity and financial capital of India."
+  Bengaluru:
+    name: "Bengaluru"
+    state: "Karnataka"
+    country: "India"
+    center: [12.9716, 77.5946]
+    utm_zone: "43N"
+    hls_tile: "T43PGM"
+    description: "Silicon Valley of India with high-elevation plateau topography."
+  Delhi:
+    name: "Delhi"
+    state: "Delhi NCR"
+    country: "India"
+    center: [28.6139, 77.2090]
+    utm_zone: "43R"
+    hls_tile: "T43RER"
+    description: "National capital region situated along the Yamuna River basin."
+  Hyderabad:
+    name: "Hyderabad"
+    state: "Telangana"
+    country: "India"
+    center: [17.3850, 78.4867]
+    utm_zone: "44Q"
+    hls_tile: "T44QLF"
+    description: "Deccan plateau technology hub with undulating rocky terrain."

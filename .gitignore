@@ -1,0 +1,32 @@
+# Python & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Large GeoTIFF rasters (preserve small npz samples)
+*.tif
+*.tiff
+!pune_datasets/*.tif
+
+# Checkpoints & Results
+experiments/**/results/*
+!experiments/**/results/.gitkeep
+
+# IDEs & System
+*.log
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,44 @@
+dataset:
+  name: "UrbanGen AI Multi-Modal GIS Repository"
+  short_name: "Multi-Modal GIS"
+  resolution_m: 30
+  patch_size: [64, 64]
+  channels: 8
+  modalities:
+    hls:
+      name: "NASA HLS HLSS30 v002"
+      channels: [0, 1, 2, 3]
+      bands:
+        B2: "Blue (0.490 µm)"
+        B3: "Green (0.560 µm)"
+        B4: "Red (0.665 µm)"
+        B8: "Near Infrared (0.842 µm)"
+      scale_factor: 0.0001
+    worldcover:
+      name: "ESA WorldCover 10m Land Use / Land Cover"
+      channel: 4
+      classes:
+        10: "Tree cover"
+        20: "Shrubland"
+        30: "Grassland"
+        40: "Cropland"
+        50: "Built-up"
+        60: "Bare / sparse vegetation"
+        80: "Permanent water bodies"
+        90: "Herbaceous wetland"
+    osm:
+      name: "OpenStreetMap Infrastructure"
+      channel: 5
+      layers: ["Road Hierarchy (Highways, Arterials, Locals)", "Building Footprints", "Transit Stops"]
+    srtm:
+      name: "SRTM Digital Elevation Model & Topographic Slope"
+      channel: 6
+      units: "Meters AMSL / Degrees Slope"
+    worldpop:
+      name: "WorldPop Gridded Population Density"
+      channel: 7
+      units: "People per 100m grid cell"
+  rgb_mapping:
+    red: 2    # HLS B4
+    green: 1  # HLS B3
+    blue: 0   # HLS B2

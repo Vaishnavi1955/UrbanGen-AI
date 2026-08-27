@@ -1,0 +1,71 @@
+autoencoder:
+  input_channels: 8
+  input_height: 64
+  input_width: 64
+  encoder_channels: [32, 64, 128]
+  latent_channels: 128
+  latent_spatial: [8, 8]
+  decoder_channels: [64, 32, 16]
+  noise_std: 0.05
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 50
+  early_stopping_patience: 7
+  checkpoint_dir: "experiments/autoencoder/checkpoints"
+  results_dir: "experiments/autoencoder/results"
+  logs_dir: "experiments/autoencoder/logs"
+
+vae:
+  input_channels: 8
+  input_height: 64
+  input_width: 64
+  latent_dim: 256
+  beta: 0.001
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 50
+  early_stopping_patience: 7
+  checkpoint_dir: "experiments/vae/checkpoints"
+  results_dir: "experiments/vae/results"
+  logs_dir: "experiments/vae/logs"
+
+gan:
+  latent_dim: 256
+  output_channels: 4  # Roads, Buildings, Green, Water
+  feature_maps_g: 64
+  feature_maps_d: 64
+  learning_rate: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  checkpoint_dir: "experiments/gan/checkpoints"
+  results_dir: "experiments/gan/results"
+
+transformer:
+  d_model: 128
+  nhead: 4
+  num_encoder_layers: 3
+  num_decoder_layers: 3
+  dim_feedforward: 256
+  num_zoning_classes: 6
+  learning_rate: 0.0005
+  checkpoint_dir: "experiments/transformer/checkpoints"
+  results_dir: "experiments/transformer/results"
+
+diffusion:
+  timesteps: 50
+  beta_start: 0.0001
+  beta_end: 0.02
+  in_channels: 4
+  out_channels: 4
+  checkpoint_dir: "experiments/diffusion/checkpoints"
+  results_dir: "experiments/diffusion/results"
+
+evaluation:
+  weights:
+    sustainability: 0.25
+    cost_feasibility: 0.15
+    air_quality: 0.15
+    walkability: 0.15
+    green_cover: 0.10
+    smart_infrastructure: 0.10
+    flood_resilience: 0.10
