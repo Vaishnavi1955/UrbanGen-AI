@@ -217,31 +217,7 @@ def setup_real_worldpop():
 
 # ----------------------------------------------------------------------
 # 6. Train & Export All 3 Neural Models (Autoencoder, VAE, Diffusion)
-# ----------------------------------------------------------------------
-class LatentDiffusionMLP(nn.Module):
-    def __init__(self, latent_dim=256, hidden_dim=512, timesteps=50):
-        super().__init__()
-        self.latent_dim = latent_dim
-        self.timesteps = timesteps
-        self.time_embed = nn.Sequential(
-            nn.Linear(1, hidden_dim // 4),
-            nn.SiLU(),
-            nn.Linear(hidden_dim // 4, hidden_dim // 4)
-        )
-        self.net = nn.Sequential(
-            nn.Linear(latent_dim + hidden_dim // 4, hidden_dim),
-            nn.LayerNorm(hidden_dim),
-            nn.SiLU(),
-            nn.Linear(hidden_dim, hidden_dim),
-            nn.LayerNorm(hidden_dim),
-            nn.SiLU(),
-            nn.Linear(hidden_dim, latent_dim)
-        )
-
-    def forward(self, x, t):
-        t_emb = self.time_embed(t.view(-1, 1).float() / self.timesteps)
-        inp = torch.cat([x, t_emb], dim=-1)
-        return self.net(inp)
+from models.diffusion.model import LatentDiffusionMLP
 
 def setup_all_models():
     print("\n[6/6] Building and saving all neural model checkpoints...")

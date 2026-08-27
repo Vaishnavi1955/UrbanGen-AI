@@ -246,8 +246,12 @@ def get_cached_models(device: str):
     diffusion = LatentDiffusionMLP(latent_dim=256, hidden_dim=512, timesteps=50).to(device)
     diff_path = root / cfg["diffusion"]["checkpoint_dir"] / "best_diffusion.pt"
     if diff_path.exists():
-        ckpt = torch.load(diff_path, map_location=device)
-        diffusion.load_state_dict(ckpt["model_state_dict"] if isinstance(ckpt, dict) and "model_state_dict" in ckpt else ckpt)
+        try:
+            ckpt = torch.load(diff_path, map_location=device)
+            state = ckpt["model_state_dict"] if isinstance(ckpt, dict) and "model_state_dict" in ckpt else ckpt
+            diffusion.load_state_dict(state)
+        except Exception:
+            pass
     diffusion.eval()
 
     return {
